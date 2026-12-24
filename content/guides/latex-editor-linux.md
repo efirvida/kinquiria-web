@@ -30,7 +30,7 @@ next: /help/write-a-paper /help/get-started /use-cases/answer-reviewers
 | Maturity | Many years | Many years | Many years | An early version |
 | Licence | Open source | Open source extension | Open source community edition, paid service | Open source (MIT) |
 
-Each project changes, so look at the official pages: [TeXstudio](https://www.texstudio.org/), [LaTeX Workshop](https://github.com/James-Yu/LaTeX-Workshop) and [Overleaf](https://www.overleaf.com/).
+Each project changes, so look at the official pages: [TeXstudio](https://github.com/texstudio-org/texstudio), [LaTeX Workshop](https://github.com/James-Yu/LaTeX-Workshop) and [Overleaf](https://www.overleaf.com/).
 
 ## First you need LaTeX
 
