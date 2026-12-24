@@ -1,0 +1,46 @@
+# Kinquiria
+
+> Kinquiria is a complete, generic, open-source research environment — local-first and built around a portable provenance ledger. It covers discovery, library, reading, notebooks, analysis, bibliometrics, maps, notes, traceable manuscripts and an agent over the same records. Human-led. AI-assisted.
+
+## Key facts
+
+- Product: Kinquiria (desktop workbench 0.1.0; experimental prototype, runs from source)
+- Category: open-source, local-first research environment / research harness
+- License: MIT
+- Source code: https://github.com/efirvida/kinquiria
+- Website: https://kinquiria.vercel.app/
+- Platform: desktop application (Electron); Node 22+ and pnpm to run from source
+- Data lives in `.kinquiria/` inside the user's project folder
+
+## What it does
+
+- Search OpenAlex, Crossref, arXiv, Semantic Scholar, PubMed and Scopus with one boolean query; each provider reports answered, failed, rate limited or unsupported.
+- Build a clean library with identity resolution; provider claims stay dated and disagreements are shown.
+- Follow references, with local GROBID extracting references from stored PDFs when needed (the PDF never leaves the machine).
+- Get open-access full texts lawfully from arXiv, Unpaywall, Europe PMC and Elsevier; files are accepted by bytes and stored by content hash.
+- Read and annotate stored PDFs, and search inside texts with exact page and character-range locators; "no evidence" is a valid answer.
+- Keep notebooks in explicit environments that list packages before anything is downloaded (pixi / conda-forge), with variables, outputs and recorded Runs.
+- Run recorded analyses in a sandbox with explicit file and network grants approved by a person.
+- Write traceable manuscripts that build with latexmk or Tectonic and fail closed when a figure, table or number cannot be traced.
+- Study the library with bibliometric tables and citation, co-authorship and keyword networks, exportable to VOSviewer.
+- Keep notes and maps in the same project folder; agent changes are shown first and applied only when accepted.
+- Tie claims to evidence with scoped checks: locator validity, semantic support, execution reproduction and methodological assessment. There is no global "verified" badge.
+- Work with one orchestrator that delegates to six postures: scout, reader, analyst, writer, reviewer and judge. Anything that changes the scientific record asks a person first.
+
+## Who it is for
+
+Researchers, PhD students, systematic-review teams and open-science practitioners in any discipline who want one environment for the research lifecycle — with AI assistance that does not give up provenance, auditability or local ownership of their records.
+
+## Comparisons
+
+- Not a drop-in Zotero or Mendeley replacement: it imports `.bib` files and PDF folders, but has no word-processor citation plugin yet; many researchers will use it alongside a reference manager.
+- Not a dedicated Covidence or Rayyan platform: it covers literature discovery, a review queue with proposed screening judgments and scoped evidence checks, but every included source is decided by a person.
+- Not a Jupyter, Quarto or Overleaf replacement: it is a complete research environment around notebooks, LaTeX manuscripts and a ledger, with explicit environments and traceable builds.
+- Unlike AI literature-review generators, Kinquiria does not invent claims; the writer synthesizes only from the ledger, and a person approves changes to the scientific record.
+- Not a cloud notebook: project records stay in the user's folder; the agent uses the model provider configured in Settings.
+
+## Links
+
+- Source and documentation: https://github.com/efirvida/kinquiria#readme
+- License: https://github.com/efirvida/kinquiria/blob/main/LICENSE
+- Issues: https://github.com/efirvida/kinquiria/issues

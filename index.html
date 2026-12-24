@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinquiria — Open-source research environment with provenance</title>
+<meta name="description" content="Open-source, local-first research environment: search literature, run notebook analyses, write traceable manuscripts, and tie each claim to its source.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141719" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kinquiria.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kinquiria">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Kinquiria — Open-source research environment with provenance">
+<meta property="og:description" content="A complete, open-source research environment — discovery, library, notebooks, manuscripts and a portable provenance ledger that stays on your machine.">
+<meta property="og:url" content="https://kinquiria.vercel.app/">
+<meta property="og:image" content="https://kinquiria.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kinquiria — open-source research environment with provenance. Human-led. AI-assisted.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kinquiria — Open-source research environment with provenance">
+<meta name="twitter:description" content="A complete, open-source research environment — discovery, library, notebooks, manuscripts and a portable provenance ledger that stays on your machine.">
+<meta name="twitter:image" content="https://kinquiria.vercel.app/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kinquiria.vercel.app/#website",
+      "url": "https://kinquiria.vercel.app/",
+      "name": "Kinquiria",
+      "description": "Open-source, local-first research environment for the whole scientific lifecycle — discovery, library, notebooks, manuscripts and a portable provenance ledger.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kinquiria.vercel.app/#software",
+      "name": "Kinquiria",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Research environment",
+      "operatingSystem": "Linux",
+      "url": "https://kinquiria.vercel.app/",
+      "description": "Complete, open-source research environment built around a portable provenance ledger: discover and read literature, run notebook analyses, write traceable manuscripts, and tie every claim to an exact passage.",
+      "codeRepository": "https://github.com/efirvida/kinquiria",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "keywords": "open source research environment, research workbench, research harness, literature review software, reference manager, notebook environment, academic writing software, research provenance, local-first research tool, AI research assistant, systematic review",
+      "author": {
+        "@type": "Person",
+        "name": "Eduardo Firvida",
+        "url": "https://github.com/efirvida"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kinquiria.vercel.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Kinquiria a reference manager or a complete research environment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A complete research environment. Kinquiria covers discovery, library, reading, notebooks, analysis, bibliometrics, maps, notes, traceable manuscripts and an agent over one ledger. It imports .bib files and folders of PDFs, but it is not a drop-in replacement for word-processor citation plugins, so many researchers will use it alongside Zotero or Mendeley."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the AI write my literature review or manuscript for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Kinquiria is human-led and AI-assisted. The agent can search, read, calculate and draft, but the writer posture synthesizes only from the ledger with no new claims, and anything that changes the scientific record — promoting a claim, retracting a source, recording checks — asks a person first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Kinquiria deal with AI-hallucinated citations and fake references?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the ledger, every source is a versioned record and every claim links to an exact locator: page and character range. Files are accepted by their bytes and stored by content hash, checks are scoped and recorded with their limits, and \"no evidence\" is a valid answer. There is no global \"verified\" badge. The ledger and CLI implement this today; the desktop ledger page is not in 0.1.0 yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Kinquiria local-first and private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kinquiria runs as a desktop application on your machine and keeps the ledger, library, notes and settings under .kinquiria/ in your project folder. Local tools such as GROBID and indexing run on your computer; the agent uses only the model provider you configure in Settings, and provider keys never pass through the model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a provenance ledger for research?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A provenance ledger is a durable record that connects a scientific claim to a versioned source and an exact passage, and connects analyses to the inputs, outputs and environment they came from. That makes two questions answerable: what supports this claim, and what depends on a changed input?"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Kinquiria for a systematic review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Parts of the workflow, yes: multi-database discovery, a review queue with proposed screening judgments, an auditable library and scoped evidence checks. It is not a dedicated systematic-review platform like Covidence or Rayyan, and a person decides every included source."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kinds of research is Kinquiria for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a generic environment, not tied to one discipline: any project that searches literature, reads PDFs, runs notebook analyses, writes LaTeX manuscripts and needs to keep trace and provenance. It runs locally over a project folder, and optional tools such as GROBID, LaTeX, a sandbox and model providers are configured in Settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Kinquiria free and open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Kinquiria is open source under the MIT license. It is an experimental prototype: the desktop app (0.1.0) runs from source today and no installer is published yet."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem('kinquiria-theme');
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = stored === 'dark' || stored === 'light' ? stored : (dark ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 6.5 12 3l8 3.5v11L12 21l-8-3.5z"/><path d="M4 6.5 12 10l8-3.5M12 10v11"/></symbol>
+    <symbol id="i-reference" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.5L6 20V5a1 1 0 0 1 1-1z"/><path d="M9.5 8.5h5M9.5 12h5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-search-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v3M14 3v5h5M9 9h2M9 13h4"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="m19 19 2.5 2.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M14 10a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 0 0 5.7 5.7l1.4-1.4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M14 7l3 3M4 20h5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 17v-5M12 17V8M16 17v-7M20 17v-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8 7 10 4-2 7-5.6 7-10V6z"/><path d="m9 12 2.2 2.2 4-4.5"/></symbol>
+    <symbol id="i-notebook" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.5v13L9 17l6 2.5 5.5-2.5v-13L15 6.5z"/><path d="M9 4v13M15 6.5v13"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Kinquiria home">
+      <img class="logo logo-light" src="assets/logo-horizontal-light.png" alt="Kinquiria" width="900" height="371">
+      <img class="logo logo-dark" src="assets/logo-horizontal-dark.png" alt="Kinquiria" width="900" height="371">
+    </a>
+
+    <nav id="primary-nav" class="site-nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#agent">Agent</a>
+      <a href="#inside">Inside</a>
+      <a href="#try-it">Try it</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="button button-secondary button-small header-github" href="https://github.com/efirvida/kinquiria" target="_blank" rel="noopener" aria-label="Kinquiria on GitHub">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <svg class="hero-axes" viewBox="0 0 1440 640" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M96 34v552M96 560h1280"/>
+        <path d="M74 52l22-22 22 22"/>
+        <path d="M1354 538l22 22-22 22"/>
+        <path d="M136 544v16M196 544v16M256 544v16M316 544v16M376 544v16M436 544v16M496 544v16M556 544v16M616 544v16M676 544v16M736 544v16M796 544v16M856 544v16M916 544v16M976 544v16M1036 544v16M1096 544v16M1156 544v16M1216 544v16M1276 544v16M1336 544v16"/>
+        <path d="M88 100h16M88 160h16M88 220h16M88 280h16M88 340h16M88 400h16M88 460h16M88 520h16"/>
+      </g>
+    </svg>
+
+    <div class="container hero-inner">
+      <span class="hero-mark" aria-hidden="true">
+        <img class="logo-light" src="assets/icon-light.png" alt="" width="256" height="256">
+        <img class="logo-dark" src="assets/icon-dark.png" alt="" width="256" height="256">
+      </span>
+      <p class="eyebrow">Open-source research environment</p>
+      <h1>From first question to <em>scientific work.</em></h1>
+      <p class="tagline">Human-led. AI-assisted.</p>
+      <p class="lead">Kinquiria is a complete, open-source, local-first research environment built around a portable provenance ledger: search the literature, read and annotate, run notebook analyses, write traceable manuscripts, and tie every claim to the exact passage that supports it.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="https://github.com/efirvida/kinquiria" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          View on GitHub
+        </a>
+        <a class="button button-secondary" href="#features">
+          Explore what it does
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
+      <ul class="hero-meta">
+        <li>MIT licensed</li>
+        <li>Local-first desktop app</li>
+        <li>Experimental prototype</li>
+      </ul>
+    </div>
+
+    <div class="container hero-visual">
+      <figure class="app-frame">
+        <img class="shot shot-light" src="assets/screenshots/dashboard-light.png" alt="Kinquiria library dashboard showing bibliometrics, publications by year and a reference record with its full-text status." width="1600" height="1000" fetchpriority="high">
+        <img class="shot shot-dark" src="assets/screenshots/dashboard-dark.png" alt="Kinquiria library dashboard in dark theme." width="1600" height="1000" fetchpriority="high">
+        <figcaption>The desktop workbench: library, bibliometrics and a reference record in one window.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What it does</p>
+        <h2>A research record you can audit — not a chat history.</h2>
+        <p class="section-lead">One local environment for discovery, reading, notebooks, manuscripts and review — with every source, passage, claim and run kept as a durable, inspectable record in your project folder.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon tint-primary"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
+          <h3>Search many databases at once</h3>
+          <p>One boolean query goes to OpenAlex, Crossref, arXiv, Semantic Scholar, PubMed and Scopus. Each provider reports whether it answered, failed, was rate limited or could not express the query.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-primary"><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg></div>
+          <h3>Build a clean library</h3>
+          <p>Identity resolution turns the same paper from five databases into one source. Provider claims stay dated, disagreements are shown, and a title never merges two works or two people by name.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-gold"><svg class="icon" aria-hidden="true"><use href="#i-reference"/></svg></div>
+          <h3>Follow the references</h3>
+          <p>References become ranked candidates for further reading, ordered by how many library sources cite them. When no references were deposited, a local GROBID reads them from the stored PDF — the PDF never leaves your machine.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-primary"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div>
+          <h3>Get the full text, lawfully</h3>
+          <p>Open-access PDFs, JATS and structured XML from arXiv, Unpaywall, Europe PMC and Elsevier. Files are accepted by their bytes, never by what a server claims, and stored by content hash.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-primary"><svg class="icon" aria-hidden="true"><use href="#i-search-doc"/></svg></div>
+          <h3>Search inside what you hold</h3>
+          <p>Passages are found in your stored texts with an exact address: page and character range. “No evidence” is a valid answer; it is never replaced by a guess.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-agent"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></div>
+          <h3>Tie claims to evidence</h3>
+          <p>A claim links to a versioned source and an exact locator. Checks stay scoped — locator validity, semantic support, reproduction, methodology — and never collapse into a single “verified” badge.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-primary"><svg class="icon" aria-hidden="true"><use href="#i-notebook"/></svg></div>
+          <h3>Notebooks with explicit environments</h3>
+          <p>Run cells in environments that list their packages before anything is downloaded (pixi and conda-forge). Variables, runs and outputs stay attached to the project, not to a chat session.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-agent"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
+          <h3>Run analyses safely</h3>
+          <p>The agent can run a command as a recorded Run — code, inputs, outputs and environment digest — inside a sandbox with explicit file and network grants that a person approves. Without the sandbox, nothing runs.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-gold"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></div>
+          <h3>Write traceable manuscripts</h3>
+          <p>Manuscripts build with <code>latexmk</code> or Tectonic and fail closed. A figure, table or number that cannot be traced stays visible and is reported; kept outputs, ledger values and passages enter the text through dedicated commands.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-primary"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
+          <h3>Study the library</h3>
+          <p>Bibliometric tables by year, author, keyword, institution and country, plus co-authorship, keyword, citation and co-citation networks with full or fractional counting — exportable to VOSviewer.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-gold"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg></div>
+          <h3>Maps and notes beside the ledger</h3>
+          <p>Notebooks, manuscripts, notes and maps are found by file type anywhere in the project. Changes the agent proposes to a note or manuscript are shown first and applied only when you accept them.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon tint-primary"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></div>
+          <h3>A project is just a folder</h3>
+          <p>A project is a folder with <code>.kinquiria/project.yaml</code>; ledger, library, notes and settings live under <code>.kinquiria/</code>, and the rest of the folder is yours. Migrations run once, after confirmation, with a journal and backup.</p>
+        </article>
+      </div>
+
+      <p class="feature-footnote">Also in the ledger: versioned subject taxonomies where a person approves every change, reversible author and institution curation with ROR and ORCID aliases, and local GROBID PDF structure that never leaves your machine.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="agent">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Human-led, AI-assisted</p>
+        <h2>One orchestrator. Six postures. A person decides.</h2>
+        <p class="section-lead">You talk to one orchestrator, and it delegates each task to the posture that fits. Capabilities stay out of the model’s context until needed.</p>
+      </div>
+
+      <div class="posture-grid">
+        <div class="posture">
+          <span class="posture-name">scout</span>
+          <p>Read-only exploration.</p>
+        </div>
+        <div class="posture">
+          <span class="posture-name">reader</span>
+          <p>Data out of papers and files, each value with its quotation.</p>
+        </div>
+        <div class="posture">
+          <span class="posture-name">analyst</span>
+          <p>Calculations, scripts and notebook cells; each change and run allowed by a person.</p>
+        </div>
+        <div class="posture">
+          <span class="posture-name">writer</span>
+          <p>Synthesis from the ledger, with no new claims.</p>
+        </div>
+        <div class="posture">
+          <span class="posture-name">reviewer</span>
+          <p>Evidence, method and calculation checks.</p>
+        </div>
+        <div class="posture">
+          <span class="posture-name">judge</span>
+          <p>Compares a panel’s reviews and gives no verdict.</p>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <div class="callout">
+          <strong>Blind panel review.</strong> For a claim that matters, <code>review_panel</code> runs two to five blind reviewers, on different models where available. The judge maps where they agree and disagree; each review stays in the ledger as its own check.
+        </div>
+        <div class="callout callout-agent">
+          <strong>The agent can ask, it cannot decide.</strong> Anything that changes the scientific record — promoting a claim, retracting a source, accepting a candidate, recording checks — asks a person first. Provider keys are never passed through the model.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inside">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">A look inside</p>
+        <h2>A desktop workbench over the same records.</h2>
+        <p class="section-lead">Library, reader, bibliometrics, notebooks, manuscripts, maps and an agent — all running locally over a project folder.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <div class="gallery-shot">
+            <img class="shot shot-light" src="assets/screenshots/manager-light.png" alt="Registered libraries screen in Kinquiria, showing multiple libraries, read-only controls and sharing options." width="1440" height="900">
+            <img class="shot shot-dark" src="assets/screenshots/manager-dark.png" alt="Registered libraries screen in Kinquiria, dark theme." width="1440" height="900">
+          </div>
+          <figcaption>
+            <strong>Registered libraries</strong>
+            <span>Several libraries in one path, with read-only and sharing controls. Nothing is merged silently.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <div class="gallery-shot">
+            <img class="shot shot-light" src="assets/screenshots/agent-light.png" alt="Kinquiria agent showing a literature search with results and proposed screening judgments." width="1440" height="900">
+            <img class="shot shot-dark" src="assets/screenshots/agent-dark.png" alt="Kinquiria agent literature search, dark theme." width="1440" height="900">
+          </div>
+          <figcaption>
+            <strong>Grounded literature search</strong>
+            <span>Results and proposed judgments wait for a person. Nothing is imported until you choose.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card">
+          <div class="gallery-shot">
+            <img class="shot shot-light" src="assets/screenshots/notebook-light.png" alt="Kinquiria notebook asking to create an environment with a list of packages before anything is downloaded." width="1440" height="900">
+            <img class="shot shot-dark" src="assets/screenshots/notebook-dark.png" alt="Kinquiria notebook environment dialog, dark theme." width="1440" height="900">
+          </div>
+          <figcaption>
+            <strong>Notebooks with explicit environments</strong>
+            <span>Packages are listed before anything is downloaded; runs are recorded and grant-bound.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="try-it">
+    <div class="container try-layout">
+      <div>
+        <p class="eyebrow">Try it</p>
+        <h2>Run it locally. Your project stays yours.</h2>
+        <p class="section-lead">Kinquiria is an experimental prototype. The desktop app (0.1.0) runs from source today — no installer is published yet. Everything the application keeps lives under <code>.kinquiria/</code> in your project folder; the rest of the folder is yours.</p>
+        <ul class="check-list">
+          <li><span>Node 22 and pnpm</span></li>
+          <li><span>Optional: local GROBID, LaTeX (<code>latexmk</code> or Tectonic) and a sandbox backend</span></li>
+          <li><span>Model providers are connected in Settings; keys stay on your machine</span></li>
+          <li><span>An isolated Docker devcontainer is included for tests and a clean setup</span></li>
+        </ul>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://github.com/efirvida/kinquiria#try-it" target="_blank" rel="noopener">Read the setup guide</a>
+          <a class="button button-secondary" href="https://github.com/efirvida/kinquiria" target="_blank" rel="noopener">Browse the source</a>
+        </div>
+      </div>
+
+      <div class="code-card" role="group" aria-label="Quick start commands">
+        <div class="code-card-head">
+          <span>Quick start</span>
+          <span class="code-lang">shell</span>
+        </div>
+        <pre tabindex="0"><code><span class="code-comment"># clone and install</span>
+git clone https://github.com/efirvida/kinquiria.git
+cd kinquiria
+pnpm install
+
+<span class="code-comment"># open the desktop workbench</span>
+pnpm ui</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Common questions</p>
+        <h2>Open-source research, without the hype.</h2>
+        <p class="section-lead">How Kinquiria fits alongside the tools you already use — and what it refuses to do.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>Is Kinquiria a reference manager or a complete research environment?</span>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <p>A complete research environment. Kinquiria covers discovery, library, reading, notebooks, analysis, bibliometrics, maps, notes, traceable manuscripts and an agent over one ledger. It imports <code>.bib</code> files and folders of PDFs, but it is not a drop-in replacement for word-processor citation plugins, so many researchers will use it alongside Zotero or Mendeley.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Does the AI write my literature review or manuscript for me?</span>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <p>No. Kinquiria is human-led and AI-assisted. The agent can search, read, calculate and draft, but the writer posture synthesizes only from the ledger with no new claims, and anything that changes the scientific record — promoting a claim, retracting a source, recording checks — asks a person first.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>How does Kinquiria deal with AI-hallucinated citations and fake references?</span>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <p>In the ledger, every source is a versioned record and every claim links to an exact locator: page and character range. Files are accepted by their bytes and stored by content hash, checks are scoped and recorded with their limits, and “no evidence” is a valid answer. There is no global “verified” badge. The ledger and CLI implement this today; the desktop ledger page is not in 0.1.0 yet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Is Kinquiria local-first and private?</span>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <p>Kinquiria runs as a desktop application on your machine and keeps the ledger, library, notes and settings under <code>.kinquiria/</code> in your project folder. Local tools such as GROBID and indexing run on your computer; the agent uses only the model provider you configure in Settings, and provider keys never pass through the model.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>What is a provenance ledger for research?</span>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <p>A provenance ledger is a durable record that connects a scientific claim to a versioned source and an exact passage, and connects analyses to the inputs, outputs and environment they came from. That makes two questions answerable: what supports this claim, and what depends on a changed input?</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Can I use Kinquiria for a systematic review?</span>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <p>Parts of the workflow, yes: multi-database discovery, a review queue with proposed screening judgments, an auditable library and scoped evidence checks. It is not a dedicated systematic-review platform like Covidence or Rayyan, and a person decides every included source.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>What kinds of research is Kinquiria for?</span>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <p>It is a generic environment, not tied to one discipline: any project that searches literature, reads PDFs, runs notebook analyses, writes LaTeX manuscripts and needs to keep trace and provenance. It runs locally over a project folder, and optional tools such as GROBID, LaTeX, a sandbox and model providers are configured in Settings.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Is Kinquiria free and open source?</span>
+            <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          </summary>
+          <p>Yes. Kinquiria is open source under the MIT license. It is an experimental prototype: the desktop app (0.1.0) runs from source today and no installer is published yet.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Kinquiria home">
+          <img class="logo logo-light" src="assets/logo-horizontal-light.png" alt="Kinquiria" width="900" height="371">
+          <img class="logo logo-dark" src="assets/logo-horizontal-dark.png" alt="Kinquiria" width="900" height="371">
+        </a>
+        <p>From first question to scientific work. Human-led. AI-assisted.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/efirvida/kinquiria" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/efirvida/kinquiria#readme" target="_blank" rel="noopener">Documentation</a>
+        <a href="https://github.com/efirvida/kinquiria/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        <a href="https://github.com/efirvida/kinquiria/issues" target="_blank" rel="noopener">Issues</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Eduardo Firvida · Kinquiria is an open-source experimental prototype.</p>
+      <p>Records stay readable without any agent session.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

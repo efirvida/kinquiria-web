@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kinquiria-web.vercel.app"
+        }
+      ],
+      "destination": "https://kinquiria.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "kinquiria-web.vercel.app"
+        }
+      ],
+      "destination": "https://kinquiria.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}
