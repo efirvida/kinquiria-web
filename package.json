@@ -1,0 +1,14 @@
+{
+  "name": "kinquiria-web",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --labels ../gentle-science/packages/workbench-app/src/renderer/i18n/locales/en.po",
+    "serve": "python3 -m http.server 4173 --directory dist"
+  },
+  "dependencies": {
+    "marked": "^18.0.0"
+  }
+}

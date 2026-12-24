@@ -1,49 +1,37 @@
 # kinquiria-web
 
-Landing page for **Kinquiria** — a complete, generic, open-source research environment built around a portable provenance ledger: discovery, library, reading, notebooks, analysis, bibliometrics, maps, notes, traceable manuscripts and an agent over the same records.
+The website of [Kinquiria](https://github.com/efirvida/kinquiria), free software for scientific research: the front page in English and Spanish, the help, the use cases and the guides. Live at <https://kinquiria.vercel.app>.
 
-- Live: <https://kinquiria.vercel.app>
-- Source project: <https://github.com/efirvida/kinquiria>
+## Work on it
 
-## Stack
+```sh
+npm install
+npm run build    # makes dist/ and stops at a broken link, a missing picture or a title that is too long
+npm run check    # the same, and every **label** has to exist in the application (needs its repository beside this one)
+npm run serve    # http://localhost:4173
+```
 
-Static HTML, CSS and JavaScript. No build step, no dependencies.
-
-| File | Purpose |
+| Where | What |
 | --- | --- |
-| `index.html` | Page content and inline SVG icons |
-| `styles.css` | Brand tokens from `gentle-science/design/kinquiria-brand`, layout, light/dark themes |
-| `main.js` | Theme toggle (localStorage + system preference) and mobile navigation |
-| `assets/` | Logos, app icons, screenshots, favicon and Open Graph image |
-| `robots.txt`, `sitemap.xml`, `llms.txt` | Crawler and answer-engine discovery files |
+| `content/` | The pages, in Markdown. The address of a page is its path. |
+| `src/home.mjs` | The two front pages. |
+| `src/layout.mjs` | What every page shares: head, bar, foot and structured data. |
+| `src/llms.md` | The facts that assistants read; the build adds the list of pages. |
+| `static/` | Style, script, letters, logos and pictures, served as they are. |
 
-## Preview locally
+The build writes `sitemap.xml` and `llms.txt`.
 
-```sh
-python3 -m http.server 4173
-# open http://127.0.0.1:4173
-```
+## Write a page
 
-## Deploy
+- The head has `title` (60 letters at most), `description` (158 at most), `h1`, `lead`, `short` for its card, `order`, `next` and `updated`.
+- `!shot name | what it shows | caption` puts a picture, light and dark. `!cards /a /b` puts links to pages.
+- Bold is only for the words of a button or a menu of the application, so that `npm run check` can tell when one changes.
+- Say what the application does today. What it cannot do is said too.
 
-The repository is a static Vercel project (framework preset: Other, no build command, output directory `.`).
+## Pictures
 
-```sh
-vercel --prod
-```
+They are taken in the real application, begun from an empty home, with the investigation told in `content/use-cases/worked-example.md`. Its papers and data are open (CC BY) and that page credits them. No picture may show a path, a name or a document of a real person's computer.
 
-A push to `main` also deploys once the Vercel project is connected to this GitHub repository.
+## Licence
 
-## SEO
-
-- On-page metadata, structured data (`SoftwareApplication`, `FAQPage`) and canonical URL live in `index.html`.
-- `robots.txt`, `sitemap.xml` and `llms.txt` help crawlers and answer engines discover the site.
-- Submit `https://kinquiria.vercel.app/sitemap.xml` in Google Search Console after connecting the domain.
-
-## Content and assets
-
-- Copy and claims come from the [Kinquiria README](https://github.com/efirvida/kinquiria#readme).
-- Logos and icons come from `gentle-science/design/kinquiria-brand`.
-- Screenshots are the UI mockups/sample data used by the Kinquiria UI tests.
-- Fonts: IBM Plex Sans, Serif and Mono via Google Fonts.
-- License: MIT, same as Kinquiria.
+MIT, as Kinquiria. The letters are IBM Plex (OFL).
