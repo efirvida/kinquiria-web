@@ -45,7 +45,7 @@ Add how well you can find the centre of the mark, which is usually one or two pi
 | Tool | Good for | Keep in mind |
 |---|---|---|
 | [WebPlotDigitizer](https://automeris.io/) | The best known. Many kinds of charts, polar and ternary among them | It works in the browser |
-| [Engauge Digitizer](https://engauge-digitizer.readthedocs.io/) | A free desktop program that follows curves | Look at when its last version was published |
+| [Engauge Digitizer](https://github.com/markummitchell/engauge-digitizer) | A free desktop program that follows curves | Look at when its last version was published |
 | Kinquiria | Points, lines and bars from a paper of your library, with a ± for each value and its source | Linux only for now, and it does not read histograms, polar charts or colour maps yet |
 | By hand with a ruler | Three points | It is not a joke: for three points it is the fastest |
 

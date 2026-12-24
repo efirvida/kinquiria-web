@@ -45,7 +45,7 @@ Suma lo que dudas al buscar el centro de la marca, que suele ser uno o dos píxe
 | Herramienta | Para qué | Ten en cuenta |
 |---|---|---|
 | [WebPlotDigitizer](https://automeris.io/) | La más conocida. Muchos tipos de gráfica, también polares y ternarias | Funciona en el navegador |
-| [Engauge Digitizer](https://engauge-digitizer.readthedocs.io/) | Programa libre de escritorio que sigue curvas | Mira de cuándo es su última versión |
+| [Engauge Digitizer](https://github.com/markummitchell/engauge-digitizer) | Programa libre de escritorio que sigue curvas | Mira de cuándo es su última versión |
 | Kinquiria | Puntos, líneas y barras de un artículo de tu biblioteca, con el ± de cada valor y su origen | Solo en Linux por ahora; aún no lee histogramas, gráficas polares ni mapas de color |
 
 Si es una sola gráfica y una sola vez, abre WebPlotDigitizer y acabarás antes. Kinquiria compensa cuando esos datos van a un análisis o a un artículo y quieres saber después de qué figura salieron.
