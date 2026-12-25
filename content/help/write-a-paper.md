@@ -28,9 +28,9 @@ The bar above the text looks in your project and shows each thing before you ins
 
 You can also type `\cite{` or `\ref{` and choose from the list.
 
-## Work with other people’s comments
+## Leave comments on the text
 
-Select some text and choose **Comment…**. The agent can suggest a change of wording. It is shown as a change in the text, you accept it or not, and before that Kinquiria checks that it did not touch a citation, a number or a formula.
+Select some text and choose **Comment…**, to remember what is left to do or to doubt. The agent can suggest a change of wording. It is shown as a change in the text, you accept it or not, and before that Kinquiria checks that it did not touch a citation, a number or a formula.
 
 !shot manuscript-review | A manuscript with a comment beside its line | Each comment stays beside the words it is about.
 
@@ -50,4 +50,4 @@ It says what it could not check. It does not say that the paper is good.
 
 ## What it does not do
 
-It does not write in Word, and two people cannot type in the same file at the same time. To work with others, share the folder with Git or a synchronised drive.
+It does not write in Word. It does not send the manuscript to a co-author, nor bring their comments back: for now, send them the PDF. It does not keep the earlier versions of the text either, so save a copy before a big change.
